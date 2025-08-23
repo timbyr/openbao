@@ -1957,7 +1957,7 @@ func (p *Policy) SymmetricEncryptRaw(ver int, encKey, plaintext []byte, opts Sym
 		}
 
 		// Setup the GCM AEAD
-		gcm, err := cipher.NewGCM(aesCipher)
+		gcm, err := cipher.NewGCMWithRandomNonce(aesCipher)
 		if err != nil {
 			return nil, errutil.InternalError{Err: err.Error()}
 		}
@@ -2041,7 +2041,7 @@ func (p *Policy) SymmetricDecryptRaw(encKey, ciphertext []byte, opts SymmetricOp
 		}
 
 		// Setup the GCM AEAD
-		gcm, err := cipher.NewGCM(aesCipher)
+		gcm, err := cipher.NewGCMWithRandomNonce(aesCipher)
 		if err != nil {
 			return nil, errutil.InternalError{Err: err.Error()}
 		}

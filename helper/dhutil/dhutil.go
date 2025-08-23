@@ -119,7 +119,7 @@ func EncryptAES(key, plaintext, aad []byte) ([]byte, []byte, error) {
 		return nil, nil, err
 	}
 
-	aesgcm, err := cipher.NewGCM(block)
+	aesgcm, err := cipher.NewGCMWithRandomNonce(block)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -150,7 +150,7 @@ func DecryptAES(key, ciphertext, nonce, aad []byte) ([]byte, error) {
 		return nil, err
 	}
 
-	aesgcm, err := cipher.NewGCM(block)
+	aesgcm, err := cipher.NewGCMWithRandomNonce(block)
 	if err != nil {
 		return nil, err
 	}

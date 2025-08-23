@@ -9,7 +9,7 @@ module github.com/openbao/openbao
 // updated. If we choose not to do so at some point (e.g. because we don't want some new
 // semantic related to Go module handling), this comment should be updated to explain that.
 
-go 1.24.6
+go 1.25.0
 
 replace github.com/openbao/openbao/api/v2 => ./api
 
@@ -20,6 +20,12 @@ replace github.com/openbao/openbao/api/auth/kubernetes/v2 => ./api/auth/kubernet
 replace github.com/openbao/openbao/api/auth/userpass/v2 => ./api/auth/userpass
 
 replace github.com/openbao/openbao/sdk/v2 => ./sdk
+
+replace github.com/openbao/go-kms-wrapping/wrappers/static/v2 => ../go-kms-wrapping/wrappers/static/
+
+replace github.com/openbao/go-kms-wrapping/wrappers/aead/v2 => ../go-kms-wrapping/wrappers/aead/
+
+replace github.com/openbao/go-kms-wrapping/v2 => ../go-kms-wrapping/
 
 require (
 	cloud.google.com/go/monitoring v1.24.2

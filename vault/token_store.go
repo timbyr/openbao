@@ -957,10 +957,10 @@ func (ts *TokenStore) SetExpirationManager(exp *ExpirationManager) {
 
 // SaltID is used to apply a salt and hash to an ID to make sure its not reversible
 func (ts *TokenStore) SaltID(ctx context.Context, id string) (string, error) {
-	ns, err := namespace.FromContext(ctx)
-	if err != nil {
-		return "", namespace.ErrNoNamespace
-	}
+	// ns, err := namespace.FromContext(ctx)
+	// if err != nil {
+	// return "", namespace.ErrNoNamespace
+	// }
 
 	s, err := ts.Salt(ctx)
 	if err != nil {
@@ -969,9 +969,9 @@ func (ts *TokenStore) SaltID(ctx context.Context, id string) (string, error) {
 
 	// For tokens of older format and belonging to the root namespace, use SHA1
 	// hash for salting.
-	if ns.ID == namespace.RootNamespaceID && !strings.Contains(id, ".") {
-		return s.SaltID(id), nil
-	}
+	// if ns.ID == namespace.RootNamespaceID && !strings.Contains(id, ".") {
+	// return s.SaltID(id), nil
+	// }
 
 	// For all other tokens, use SHA2-256 HMAC for salting. This includes
 	// tokens of older format, but belonging to a namespace other than the root
